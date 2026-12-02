@@ -4,7 +4,7 @@ import json
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-
+from backend.inference.inference_api import router as inference_router
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 ANALYTICS_FILE = (
@@ -24,6 +24,7 @@ app = FastAPI(
     version="2.0.0"
 )
 
+app.include_router(inference_router)
 
 # Allow the React development server to access FastAPI
 app.add_middleware(
@@ -39,14 +40,11 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-
 @app.get("/")
 def home():
     return {
         "project": "TerraSpectra",
-        "description": (
-            "AI-Powered Multilingual Smart Agriculture Platform"
-        ),
+        "description": "AI-Powered Multilingual Smart Agriculture Platform",
         "features": [
             "Mobile Camera Crop Scanning",
             "Hyperspectral Crop Scanning",
@@ -63,7 +61,6 @@ def home():
         ],
         "status": "running"
     }
-
 
 @app.get("/health")
 def health_check():
