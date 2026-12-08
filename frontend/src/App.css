@@ -541,3 +541,810 @@
     grid-template-columns: 1fr;
   }
 }
+
+.dashboard-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.inference-button {
+  background: #245b40;
+  color: white;
+  border: 0;
+  border-radius: 9px;
+  padding: 12px 17px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.inference-button:hover {
+  background: #174b32;
+}
+
+.inference-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.inference-result {
+  margin-bottom: 20px;
+}
+
+.inference-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.inference-metric {
+  background: #f1f7f2;
+  border-radius: 10px;
+  padding: 17px;
+  min-width: 0;
+}
+
+.inference-metric span {
+  display: block;
+  color: #75867b;
+  font-size: 12px;
+}
+
+.inference-metric strong {
+  display: block;
+  color: #207548;
+  font-size: 22px;
+  margin-top: 12px;
+  overflow-wrap: anywhere;
+}
+
+.inference-metric small {
+  display: block;
+  color: #819087;
+  margin-top: 5px;
+  font-size: 12px;
+}
+
+.inference-details {
+  border-top: 1px solid #e7eee9;
+  padding-top: 12px;
+  margin-top: 15px;
+  font-size: 12px;
+  color: #52665a;
+}
+
+.inference-details p {
+  margin: 8px 0;
+}
+
+.inference-status,
+.inference-error {
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.inference-status .loader {
+  margin: 10px auto;
+}
+
+.inference-error {
+  color: #a33b2d;
+}
+
+.inference-error button {
+  background: #187348;
+  color: white;
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 15px;
+  cursor: pointer;
+}
+
+@media (max-width: 900px) {
+  .inference-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .dashboard-actions {
+    width: 100%;
+  }
+
+  .inference-button {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 420px) {
+  .inference-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==================================
+   TERRASPECTRA MULTI-PAGE APP SHELL
+================================== */
+
+.ts-shell {
+  min-height: 100vh;
+  display: flex;
+  background: #f5f8f5;
+  color: #243b2e;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.ts-sidebar {
+  width: 255px;
+  flex-shrink: 0;
+  min-height: 100vh;
+  padding: 24px 16px;
+  background: #123d2b;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  z-index: 20;
+}
+
+.ts-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 0 5px 25px;
+  border-bottom: 1px solid rgba(255,255,255,.12);
+}
+
+.ts-brand-icon {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: #d9f3df;
+  color: #17633e;
+}
+
+.ts-brand h2 {
+  font-size: 19px;
+  margin: 0 0 5px;
+  color: white;
+}
+
+.ts-brand span {
+  font-size: 9px;
+  letter-spacing: 1.2px;
+  color: #b8d9c3;
+}
+
+.ts-farm-label {
+  margin: 23px 7px 12px;
+  color: #8fb8a0;
+  font-size: 10px;
+  letter-spacing: 1.3px;
+  font-weight: bold;
+}
+
+.ts-navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.ts-nav-heading {
+  margin: 0 8px 8px;
+  color: #91b29d;
+  font-size: 9px;
+  letter-spacing: 1.2px;
+  font-weight: bold;
+}
+
+.ts-nav-link {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #d3e5d8;
+  text-align: left;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.ts-nav-link span {
+  flex: 1;
+}
+
+.ts-nav-link:hover,
+.ts-nav-link.active {
+  background: #286447;
+  color: white;
+}
+
+.ts-sidebar-bottom {
+  margin-top: auto;
+  padding-top: 20px;
+}
+
+.ts-language-note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 9px;
+  background: rgba(255,255,255,.08);
+  border-radius: 9px;
+}
+
+.ts-language-note strong,
+.ts-language-note span {
+  display: block;
+}
+
+.ts-language-note strong {
+  font-size: 12px;
+}
+
+.ts-language-note span {
+  color: #b5d0bd;
+  font-size: 10px;
+  margin-top: 4px;
+}
+
+.ts-system-status {
+  margin-top: 17px;
+  font-size: 10px;
+  color: #c0d6c7;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ts-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #71db94;
+}
+
+.ts-main {
+  min-width: 0;
+  flex: 1;
+}
+
+.ts-topbar {
+  min-height: 83px;
+  padding: 16px 32px;
+  background: white;
+  border-bottom: 1px solid #e6eee7;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.ts-topbar-left,
+.ts-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.ts-breadcrumb {
+  color: #829287;
+  font-size: 9px;
+  letter-spacing: 1.1px;
+}
+
+.ts-topbar h1 {
+  margin: 6px 0 0;
+  font-size: 20px;
+  color: #193d2a;
+}
+
+.ts-date-label {
+  font-size: 11px;
+  color: #728176;
+}
+
+.ts-notification-button,
+.ts-menu-button,
+.ts-close-menu {
+  display: grid;
+  place-items: center;
+  border: 1px solid #e5ece6;
+  border-radius: 9px;
+  background: white;
+  color: #315b40;
+  padding: 9px;
+  cursor: pointer;
+}
+
+.ts-profile {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border-left: 1px solid #e7eee8;
+  padding-left: 15px;
+}
+
+.ts-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #e2f1e5;
+  color: #17633e;
+  font-weight: bold;
+}
+
+.ts-profile strong,
+.ts-profile span {
+  display: block;
+}
+
+.ts-profile strong {
+  font-size: 11px;
+}
+
+.ts-profile span {
+  margin-top: 3px;
+  color: #89968c;
+  font-size: 10px;
+}
+
+.ts-page-content {
+  max-width: 1500px;
+  margin: auto;
+  padding: 30px 32px;
+}
+
+.ts-page-intro {
+  margin-bottom: 23px;
+}
+
+.ts-eyebrow,
+.ts-section-label {
+  color: #278052;
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 1.2px;
+}
+
+.ts-page-intro h2 {
+  margin: 8px 0;
+  color: #183d29;
+  font-size: 25px;
+}
+
+.ts-page-intro p {
+  color: #7c8b80;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.ts-welcome-card {
+  min-height: 190px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 27px 32px;
+  margin-bottom: 27px;
+  border-radius: 15px;
+  color: white;
+  background: linear-gradient(110deg, #164c32, #35885a);
+}
+
+.ts-welcome-card > div:first-child {
+  max-width: 570px;
+}
+
+.ts-welcome-card span {
+  color: #c3ebcf;
+  font-size: 9px;
+  letter-spacing: 1.3px;
+  font-weight: bold;
+}
+
+.ts-welcome-card h2 {
+  color: white;
+  font-size: 25px;
+  margin: 12px 0;
+}
+
+.ts-welcome-card p {
+  max-width: 500px;
+  color: #e0f0e4;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.ts-welcome-art {
+  width: 115px;
+  height: 115px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(255,255,255,.13);
+  color: #d5f3dc;
+}
+
+.ts-quick-actions,
+.ts-panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.ts-quick-actions {
+  margin-bottom: 17px;
+}
+
+.ts-quick-actions h3,
+.ts-panel-heading h3 {
+  margin: 7px 0;
+  color: #244632;
+  font-size: 16px;
+}
+
+.ts-quick-actions p,
+.ts-panel-heading p {
+  margin: 0;
+  color: #839087;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.ts-primary-button,
+.ts-secondary-button {
+  border: 0;
+  border-radius: 8px;
+  padding: 11px 15px;
+  font-size: 11px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.ts-primary-button {
+  background: #1c7447;
+  color: white;
+}
+
+.ts-primary-button:hover {
+  background: #145a36;
+}
+
+.ts-primary-button:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+.ts-secondary-button {
+  background: #e6f2e9;
+  color: #236541;
+}
+
+.ts-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.ts-stat-card,
+.ts-panel,
+.ts-feature-card {
+  background: white;
+  border: 1px solid #e6eee7;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(20,60,35,.035);
+}
+
+.ts-stat-card {
+  padding: 19px;
+}
+
+.ts-stat-card span,
+.ts-stat-card small {
+  display: block;
+  color: #7d8b81;
+  font-size: 11px;
+}
+
+.ts-stat-card strong {
+  display: block;
+  margin: 15px 0 7px;
+  color: #1e7045;
+  font-size: 25px;
+  overflow-wrap: anywhere;
+}
+
+.ts-panel {
+  padding: 22px;
+  margin-bottom: 18px;
+}
+
+.ts-panel-heading {
+  margin-bottom: 22px;
+}
+
+.ts-research-badge {
+  padding: 7px 10px;
+  border-radius: 20px;
+  background: #fff3dc;
+  color: #94641d;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.ts-progress-row {
+  margin: 20px 0;
+}
+
+.ts-progress-label {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 9px;
+  color: #52675a;
+  font-size: 12px;
+}
+
+.ts-progress-track {
+  height: 10px;
+  overflow: hidden;
+  background: #edf1ed;
+  border-radius: 20px;
+}
+
+.ts-progress-fill {
+  height: 100%;
+  border-radius: 20px;
+}
+
+.ts-progress-fill.healthy {
+  background: #29945b;
+}
+
+.ts-progress-fill.stressed {
+  background: #e27d4e;
+}
+
+.ts-research-note {
+  margin-top: 20px;
+  padding: 13px;
+  border-radius: 8px;
+  background: #fff8eb;
+  color: #80602d;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.ts-inference-result {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.ts-inference-result > div {
+  min-width: 130px;
+  padding: 14px;
+  border-radius: 9px;
+  background: #f0f7f1;
+}
+
+.ts-inference-result span,
+.ts-inference-result strong {
+  display: block;
+}
+
+.ts-inference-result span {
+  color: #718176;
+  font-size: 10px;
+}
+
+.ts-inference-result strong {
+  margin-top: 8px;
+  color: #216d43;
+  font-size: 17px;
+}
+
+.ts-inference-result p {
+  width: 100%;
+}
+
+.ts-message {
+  padding: 13px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+.ts-message-warning {
+  background: #fff4e6;
+  color: #895c24;
+}
+
+.ts-feature-card {
+  min-height: 310px;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.ts-feature-icon {
+  width: 65px;
+  height: 65px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 25px;
+  border-radius: 15px;
+  background: #e7f4e9;
+  color: #24764a;
+}
+
+.ts-feature-card h3 {
+  margin: 10px 0;
+  color: #20452f;
+  font-size: 22px;
+}
+
+.ts-feature-card > p {
+  max-width: 620px;
+  color: #748278;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.ts-feature-status {
+  margin-top: 15px;
+  padding: 11px 14px;
+  border-radius: 8px;
+  background: #f0f6f0;
+  color: #32704a;
+  font-size: 11px;
+}
+
+.ts-footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 20px 2px;
+  color: #89958c;
+  font-size: 10px;
+}
+
+.ts-menu-button,
+.ts-close-menu,
+.ts-mobile-overlay {
+  display: none;
+}
+
+@media (max-width: 1000px) {
+  .ts-stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ts-page-content {
+    padding: 25px 20px;
+  }
+}
+
+@media (max-width: 700px) {
+  .ts-sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 275px;
+    min-height: 100%;
+    overflow-y: auto;
+    transform: translateX(-100%);
+    transition: transform .25s ease;
+  }
+
+  .ts-sidebar.ts-sidebar-open {
+    transform: translateX(0);
+  }
+
+  .ts-close-menu,
+  .ts-menu-button {
+    display: grid;
+  }
+
+  .ts-close-menu {
+    margin-left: auto;
+    color: white;
+    background: transparent;
+    border-color: rgba(255,255,255,.2);
+  }
+
+  .ts-mobile-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 19;
+    width: 100%;
+    border: 0;
+    background: rgba(0,0,0,.4);
+  }
+
+  .ts-topbar {
+    padding: 13px 15px;
+  }
+
+  .ts-topbar h1 {
+    font-size: 16px;
+  }
+
+  .ts-date-label,
+  .ts-profile > div:last-child {
+    display: none;
+  }
+
+  .ts-profile {
+    padding-left: 8px;
+  }
+
+  .ts-page-content {
+    padding: 20px 14px;
+  }
+
+  .ts-page-intro h2 {
+    font-size: 21px;
+  }
+
+  .ts-welcome-card {
+    padding: 22px;
+  }
+
+  .ts-welcome-card h2 {
+    font-size: 20px;
+  }
+
+  .ts-welcome-art {
+    width: 70px;
+    height: 70px;
+    flex-shrink: 0;
+  }
+
+  .ts-welcome-art svg {
+    width: 45px;
+  }
+
+  .ts-quick-actions,
+  .ts-panel-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .ts-feature-card {
+    padding: 25px;
+  }
+
+  .ts-footer {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 420px) {
+  .ts-stat-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ts-welcome-art {
+    display: none;
+  }
+
+  .ts-stat-card {
+    padding: 16px;
+  }
+}
