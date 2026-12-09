@@ -1,0 +1,32 @@
+{
+    "project": "TerraSpectra",
+    "day": 15,
+    "analytics_type": "Crop Health Analytics",
+    "dataset_type": "synthetic",
+    "real_world_validation": false,
+    "class_definitions": {
+        "0": "Healthy",
+        "1": "Stressed"
+    },
+    "total_valid_pixels": 16384,
+    "healthy_pixels": 14157,
+    "stressed_pixels": 2227,
+    "healthy_percentage": 86.41,
+    "stressed_percentage": 13.59,
+    "average_stress_probability": 0.1615,
+    "risk_distribution": {
+        "low_risk_pixels": 14134,
+        "medium_risk_pixels": 122,
+        "high_risk_pixels": 2128
+    },
+    "risk_thresholds": {
+        "low": "Below 0.40",
+        "medium": "0.40 to below 0.70",
+        "high": "0.70 and above"
+    },
+    "limitations": [
+        "The dataset is synthetic.",
+        "Results are not validated for real agricultural fields.",
+        "Affected acreage is not calculated because verified ground resolution is unavailable."
+    ]
+}

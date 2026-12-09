@@ -1,0 +1,151 @@
+
+.farmer-profile {
+  width: 100%;
+  color: #243b2d;
+}
+
+.profile-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.profile-eyebrow {
+  color: #27834b;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.profile-heading h2 {
+  margin: 8px 0;
+  font-size: 27px;
+}
+
+.profile-heading p {
+  color: #718174;
+  margin: 0;
+}
+
+.profile-icon {
+  background: #e7f4e9;
+  color: #27834b;
+  border-radius: 16px;
+  padding: 17px;
+}
+
+.profile-section {
+  background: white;
+  border: 1px solid #e4ece5;
+  border-radius: 15px;
+  padding: 23px;
+  margin-bottom: 20px;
+}
+
+.profile-section h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 22px;
+  color: #267d46;
+  font-size: 17px;
+}
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 19px;
+}
+
+.profile-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #425849;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.profile-grid input,
+.profile-grid select {
+  width: 100%;
+  min-height: 45px;
+  padding: 11px 12px;
+  border: 1px solid #dce7dd;
+  border-radius: 9px;
+  background: #fbfdfb;
+  color: #263d2e;
+  font: inherit;
+  font-weight: 400;
+  outline: none;
+}
+
+.profile-grid input:focus,
+.profile-grid select:focus {
+  border-color: #31935a;
+  box-shadow: 0 0 0 3px #31935a18;
+}
+
+.profile-message {
+  background: #eaf6ed;
+  color: #247b43;
+  padding: 13px;
+  border-radius: 9px;
+  font-size: 14px;
+}
+
+.profile-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.profile-actions button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 9px;
+  padding: 12px 20px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.profile-reset {
+  background: #edf2ed;
+  color: #405847;
+}
+
+.profile-save {
+  background: #27834b;
+  color: white;
+}
+
+.profile-save:hover {
+  background: #1d693b;
+}
+
+@media (max-width: 650px) {
+  .profile-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-section {
+    padding: 17px;
+  }
+
+  .profile-heading h2 {
+    font-size: 23px;
+  }
+
+  .profile-actions {
+    flex-wrap: wrap;
+  }
+
+  .profile-actions button {
+    flex: 1;
+    justify-content: center;
+  }
+}

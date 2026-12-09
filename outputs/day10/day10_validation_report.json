@@ -1,0 +1,85 @@
+{
+    "project": "TerraSpectra",
+    "day": 10,
+    "validation_type": "GIS alignment and synthetic model evaluation",
+    "dataset_type": "Synthetic development data",
+    "real_world_validation": false,
+    "source_image": {
+        "shape": [
+            128,
+            128
+        ],
+        "bands": 224,
+        "crs": "EPSG:4326",
+        "transform": [
+            0.0001,
+            0.0,
+            80.0,
+            0.0,
+            -0.0001,
+            17.0
+        ],
+        "bounds": [
+            80.0,
+            16.9872,
+            80.0128,
+            17.0
+        ],
+        "pixel_width": 0.0001,
+        "pixel_height": 0.0001
+    },
+    "model_metrics": {
+        "accuracy": 0.9892578125,
+        "precision": 0.9209699146834306,
+        "recall": 1.0,
+        "f1_score": 0.9588592800374006,
+        "confusion_matrix": [
+            [
+                14157,
+                176
+            ],
+            [
+                0,
+                2051
+            ]
+        ],
+        "classification_report": {
+            "Healthy": {
+                "precision": 1.0,
+                "recall": 0.9877206446661551,
+                "f1-score": 0.9938223938223938,
+                "support": 14333.0
+            },
+            "Stressed": {
+                "precision": 0.9209699146834306,
+                "recall": 1.0,
+                "f1-score": 0.9588592800374006,
+                "support": 2051.0
+            },
+            "accuracy": 0.9892578125,
+            "macro avg": {
+                "precision": 0.9604849573417154,
+                "recall": 0.9938603223330775,
+                "f1-score": 0.9763408369298971,
+                "support": 16384.0
+            },
+            "weighted avg": {
+                "precision": 0.9901067684946115,
+                "recall": 0.9892578125,
+                "f1-score": 0.989445602661931,
+                "support": 16384.0
+            }
+        }
+    },
+    "generated_files": [
+        "outputs\\day10\\predicted_crop_health.tif",
+        "outputs\\day10\\stress_probability.tif"
+    ],
+    "limitations": [
+        "The dataset is synthetic.",
+        "The coordinates are not verified real farm coordinates.",
+        "Pixel predictions are not validated crop disease diagnoses.",
+        "Stress probabilities are not calibrated real-world risk estimates.",
+        "Physical acreage cannot be calculated without verified spatial resolution."
+    ]
+}

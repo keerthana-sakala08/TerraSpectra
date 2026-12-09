@@ -1,0 +1,108 @@
+{
+    "project": "TerraSpectra",
+    "day": 14,
+    "task": "Hybrid CNN-ViT Training and Evaluation",
+    "dataset_type": "synthetic",
+    "real_world_validation": false,
+    "training_configuration": {
+        "epochs": 8,
+        "batch_size": 16,
+        "learning_rate": 0.0005,
+        "random_state": 42,
+        "validation_split": 0.2
+    },
+    "hybrid_best_epoch": 7,
+    "hybrid_best_validation_accuracy": 1.0,
+    "training_history": [
+        {
+            "epoch": 1,
+            "train_loss": 0.07387731208145851,
+            "train_accuracy": 0.9828125,
+            "validation_loss": 0.08773258607834578,
+            "validation_accuracy": 0.9791666666666666
+        },
+        {
+            "epoch": 2,
+            "train_loss": 0.040887436111612864,
+            "train_accuracy": 0.9864583333333333,
+            "validation_loss": 0.014020960603374988,
+            "validation_accuracy": 0.9958333333333333
+        },
+        {
+            "epoch": 3,
+            "train_loss": 0.013779420629240728,
+            "train_accuracy": 0.9958333333333333,
+            "validation_loss": 0.00868844715708595,
+            "validation_accuracy": 0.9979166666666667
+        },
+        {
+            "epoch": 4,
+            "train_loss": 0.018253297847574384,
+            "train_accuracy": 0.9916666666666667,
+            "validation_loss": 0.014739268203993561,
+            "validation_accuracy": 0.9958333333333333
+        },
+        {
+            "epoch": 5,
+            "train_loss": 0.014317199626399693,
+            "train_accuracy": 0.99375,
+            "validation_loss": 0.00989568146687816,
+            "validation_accuracy": 0.9958333333333333
+        },
+        {
+            "epoch": 6,
+            "train_loss": 0.0157302249085357,
+            "train_accuracy": 0.99375,
+            "validation_loss": 0.006805682153268814,
+            "validation_accuracy": 0.9979166666666667
+        },
+        {
+            "epoch": 7,
+            "train_loss": 0.012017242443198484,
+            "train_accuracy": 0.9942708333333333,
+            "validation_loss": 0.003997370201826319,
+            "validation_accuracy": 1.0
+        },
+        {
+            "epoch": 8,
+            "train_loss": 0.006256331045369734,
+            "train_accuracy": 0.9979166666666667,
+            "validation_loss": 0.002836470154973843,
+            "validation_accuracy": 1.0
+        }
+    ],
+    "cnn_3d_metrics": {
+        "accuracy": 0.99,
+        "precision": 0.9803921568627451,
+        "recall": 1.0,
+        "f1_score": 0.9900990099009901,
+        "confusion_matrix": [
+            [
+                294,
+                6
+            ],
+            [
+                0,
+                300
+            ]
+        ],
+        "test_samples": 600
+    },
+    "hybrid_cnn_vit_metrics": {
+        "accuracy": 0.995,
+        "precision": 0.9966555183946488,
+        "recall": 0.9933333333333333,
+        "f1_score": 0.994991652754591,
+        "confusion_matrix": [
+            [
+                299,
+                1
+            ],
+            [
+                2,
+                298
+            ]
+        ],
+        "test_samples": 600
+    }
+}

@@ -22,37 +22,37 @@
         {
             "batch_size": 16,
             "total_pixels": 16384,
-            "execution_time_seconds": 118.366445,
-            "pixels_per_second": 138.42,
-            "cpu_process_memory_change_mb": 20.14,
+            "execution_time_seconds": 131.527988,
+            "pixels_per_second": 124.57,
+            "cpu_process_memory_change_mb": 20.24,
             "peak_gpu_memory_mb": null
         },
         {
             "batch_size": 32,
             "total_pixels": 16384,
-            "execution_time_seconds": 161.402729,
-            "pixels_per_second": 101.51,
-            "cpu_process_memory_change_mb": -15.81,
+            "execution_time_seconds": 103.051711,
+            "pixels_per_second": 158.99,
+            "cpu_process_memory_change_mb": 16.18,
             "peak_gpu_memory_mb": null
         },
         {
             "batch_size": 64,
             "total_pixels": 16384,
-            "execution_time_seconds": 130.255203,
-            "pixels_per_second": 125.78,
-            "cpu_process_memory_change_mb": 10.87,
+            "execution_time_seconds": 83.187025,
+            "pixels_per_second": 196.95,
+            "cpu_process_memory_change_mb": 10.92,
             "peak_gpu_memory_mb": null
         },
         {
             "batch_size": 128,
             "total_pixels": 16384,
-            "execution_time_seconds": 92.219502,
-            "pixels_per_second": 177.66,
-            "cpu_process_memory_change_mb": 41.73,
+            "execution_time_seconds": 84.387464,
+            "pixels_per_second": 194.15,
+            "cpu_process_memory_change_mb": 96.2,
             "peak_gpu_memory_mb": null
         }
     ],
-    "fastest_batch_size": 128,
-    "fastest_execution_time_seconds": 92.219502,
+    "fastest_batch_size": 64,
+    "fastest_execution_time_seconds": 83.187025,
     "note": "Benchmark measures model forward-pass time including batch tensor creation and device transfer. Dataset loading and patch extraction are excluded. Results are hardware and environment dependent."
 }
