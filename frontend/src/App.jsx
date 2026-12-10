@@ -21,6 +21,8 @@ import {
 
 import Login from './Login'
 import FarmerProfile from './FarmerProfile'
+import PlantScanner from './PlantScanner'
+import { WeatherIrrigation, CropPlanner } from './FarmPlanning'
 import './App.css'
 
 const API_URL = 'http://127.0.0.1:8000/api/analytics/crop-health'
@@ -131,6 +133,15 @@ const pageInfo = {
   },
 }
 
+const cropList = [
+  { name: 'Paddy', emoji: '🌾', note: 'Rice cultivation' },
+  { name: 'Cotton', emoji: '🌱', note: 'Cotton farming' },
+  { name: 'Chilli', emoji: '🌶️', note: 'Chilli cultivation' },
+  { name: 'Maize', emoji: '🌽', note: 'Maize farming' },
+  { name: 'Tomato', emoji: '🍅', note: 'Vegetable crop' },
+  { name: 'Groundnut', emoji: '🥜', note: 'Oilseed crop' },
+]
+
 function App() {
   const [activePage, setActivePage] = useState('dashboard')
 
@@ -148,6 +159,8 @@ function App() {
     }
   })
 
+  const [selectedCrop, setSelectedCrop] = useState('')
+
   const [analytics, setAnalytics] = useState(null)
   const [analyticsError, setAnalyticsError] = useState('')
 
@@ -160,6 +173,7 @@ function App() {
   // Login handler
   function handleLogin(user) {
     sessionStorage.setItem('terraspectra_logged_in', 'true')
+
     sessionStorage.setItem(
       'terraspectra_farmer',
       JSON.stringify(user)
@@ -178,6 +192,7 @@ function App() {
     setFarmer(null)
     setIsLoggedIn(false)
     setActivePage('dashboard')
+    setSelectedCrop('')
     setMobileMenuOpen(false)
   }
 
@@ -203,7 +218,7 @@ function App() {
     }
   }
 
-  // Run existing hyperspectral inference
+  // Run existing hyperspectral research inference
   async function runInference() {
     setInferenceLoading(true)
     setInferenceError('')
@@ -240,15 +255,23 @@ function App() {
     }
   }, [isLoggedIn])
 
+  // Open application pages
   function openPage(pageId) {
     setActivePage(pageId)
+    setMobileMenuOpen(false)
+  }
+
+  // Select crop and open scanner
+  function handleCropSelect(cropName) {
+    setSelectedCrop(cropName)
+    setActivePage('scan')
     setMobileMenuOpen(false)
   }
 
   const currentPage = pageInfo[activePage]
   const farmerName = farmer?.name || 'Farmer'
 
-  // Show login screen when the user is logged out
+  // Show login screen when logged out
   if (!isLoggedIn) {
     return <Login onLogin={handleLogin} />
   }
@@ -317,7 +340,6 @@ function App() {
                       onClick={() => openPage(item.id)}
                     >
                       <Icon size={19} />
-
                       <span>{item.label}</span>
 
                       {activePage === item.id && (
@@ -421,6 +443,7 @@ function App() {
           {/* Dashboard */}
           {activePage === 'dashboard' && (
             <Dashboard
+              onSelectCrop={handleCropSelect}
               analytics={analytics}
               analyticsError={analyticsError}
               refreshAnalytics={fetchAnalytics}
@@ -431,13 +454,22 @@ function App() {
             />
           )}
 
-          {/* Farmer profile */}
+          {/* Plant Scanner */}
+          {activePage === 'scan' && (
+            <PlantScanner selectedCrop={selectedCrop} />
+          )}
+
+          {/* Farmer Profile */}
           {activePage === 'profile' && (
             <FarmerProfile />
           )}
 
           {/* Other application pages */}
-          {!['dashboard', 'profile'].includes(activePage) && (
+          {![
+            'dashboard',
+            'scan',
+            'profile',
+          ].includes(activePage) && (
             <FeaturePlaceholder page={activePage} />
           )}
 
@@ -458,6 +490,7 @@ function App() {
 
 // Dashboard component
 function Dashboard({
+  onSelectCrop,
   analytics,
   analyticsError,
   refreshAnalytics,
@@ -468,6 +501,7 @@ function Dashboard({
 }) {
   return (
     <>
+      {/* Welcome section */}
       <section className="ts-welcome-card">
         <div>
           <span>
@@ -489,57 +523,47 @@ function Dashboard({
         </div>
       </section>
 
-      {/* Crop selection section */}
+      {/* Day 2 crop selection */}
       <section className="ts-panel ts-crop-panel">
         <div className="ts-panel-heading">
           <div>
-            <span className="ts-section-label">CROP LIBRARY</span>
-            <h3>Explore Your Crops</h3>
-            <p>Select a crop to access its farming tools in the next development stage.</p>
+            <span className="ts-section-label">
+              CROP LIBRARY
+            </span>
+
+            <h3>Select Your Crop</h3>
+
+            <p>
+              Choose a crop to open its plant scanner.
+            </p>
           </div>
         </div>
 
         <div className="ts-crop-grid">
-          {[
-            { name: 'Paddy', emoji: '🌾', note: 'Rice cultivation' },
-            { name: 'Cotton', emoji: '🌱', note: 'Cotton farming' },
-            { name: 'Chilli', emoji: '🌶️', note: 'Chilli cultivation' },
-            { name: 'Maize', emoji: '🌽', note: 'Maize farming' },
-            { name: 'Tomato', emoji: '🍅', note: 'Vegetable crop' },
-            { name: 'Groundnut', emoji: '🥜', note: 'Oilseed crop' },
-          ].map((crop) => (
-            <article className="ts-crop-card" key={crop.name}>
-              <div className="ts-crop-emoji">{crop.emoji}</div>
-              <h4>{crop.name}</h4>
-              <p>{crop.note}</p>
-              <span>Crop tools coming soon</span>
-            </article>
+          {cropList.map((crop) => (
+            <button
+              type="button"
+              className="ts-crop-card"
+              key={crop.name}
+              onClick={() => onSelectCrop(crop.name)}
+            >
+              <span className="ts-crop-emoji">
+                {crop.emoji}
+              </span>
+
+              <strong>{crop.name}</strong>
+
+              <small>{crop.note}</small>
+
+              <span className="ts-crop-action">
+                Scan this crop →
+              </span>
+            </button>
           ))}
         </div>
       </section>
 
-      {/* Weather and precautions preview */}
-      <section className="ts-farm-info-grid">
-        <article className="ts-panel">
-          <span className="ts-section-label">WEATHER MONITORING</span>
-          <h3>Weather Overview</h3>
-          <div className="ts-info-icon">🌤️</div>
-          <p>Weather information will be displayed according to your farm location.</p>
-          <span className="ts-info-status">Weather API integration planned</span>
-        </article>
-
-        <article className="ts-panel">
-          <span className="ts-section-label">FARM SAFETY</span>
-          <h3>General Precautions</h3>
-          <ul className="ts-precaution-list">
-            <li>Check the local weather forecast before irrigation.</li>
-            <li>Avoid outdoor field activities during lightning or severe weather.</li>
-            <li>Follow approved product labels and safety instructions when using pesticides.</li>
-          </ul>
-        </article>
-      </section>
-
-
+      {/* Existing analytics section */}
       <section className="ts-quick-actions">
         <div>
           <span className="ts-section-label">
@@ -604,6 +628,7 @@ function Dashboard({
             <div className="ts-panel-heading">
               <div>
                 <h3>Crop Health Distribution</h3>
+
                 <p>
                   Healthy and stressed pixels in the existing dataset
                 </p>
@@ -617,6 +642,7 @@ function Dashboard({
             <div className="ts-progress-row">
               <div className="ts-progress-label">
                 <span>Healthy</span>
+
                 <strong>
                   {analytics.healthy_percentage}%
                 </strong>
@@ -635,6 +661,7 @@ function Dashboard({
             <div className="ts-progress-row">
               <div className="ts-progress-label">
                 <span>Stressed</span>
+
                 <strong>
                   {analytics.stressed_percentage}%
                 </strong>
@@ -745,39 +772,26 @@ function StatCard({ label, value, note }) {
   )
 }
 
-// Placeholder pages for upcoming features
+// Weather, irrigation, crop planner and remaining placeholder pages
 function FeaturePlaceholder({ page }) {
+  // Weather and irrigation page
+  if (page === 'weather') {
+    return <WeatherIrrigation />
+  }
+
+  // Crop planner page
+  if (page === 'crops') {
+    return <CropPlanner />
+  }
+
+  // Existing pages remain unchanged
   const content = {
-    scan: {
-      icon: ScanLine,
-      title: 'Plant health scanning',
-      description:
-        'The camera and photo-upload workflow will be developed here. It will use a separate RGB image model, not the existing hyperspectral model.',
-      status: 'Camera scanning is planned for Day 24.',
-    },
-
-    weather: {
-      icon: CloudSun,
-      title: 'Weather and irrigation planning',
-      description:
-        'This page will show weather information and help farmers plan irrigation based on available farm details.',
-      status: 'Weather integration is planned for Day 27.',
-    },
-
-    crops: {
-      icon: Sprout,
-      title: 'Smart crop recommendations',
-      description:
-        'Crop suggestions will consider soil, season, water availability, location and market information.',
-      status: 'Crop planning is planned for Day 28.',
-    },
-
     calendar: {
       icon: CalendarDays,
       title: 'Harvest and crop calendar',
       description:
         'Track planting dates, crop growth stages and expected harvest activities.',
-      status: 'Calendar features are planned for Day 29.',
+      status: 'Calendar features are planned for a future development stage.',
     },
 
     finance: {
@@ -785,7 +799,7 @@ function FeaturePlaceholder({ page }) {
       title: 'Farm expenses and profit',
       description:
         'Record farm expenses and income to calculate estimated costs and profit.',
-      status: 'Farm finance is planned for Day 29.',
+      status: 'Farm finance is planned for a future development stage.',
     },
 
     history: {
