@@ -1,116 +1,191 @@
 
-.crop-gallery {
+.crop-library {
   width: 100%;
-  margin: 25px 0;
+  padding: 28px;
+  background: #ffffff;
+  border-radius: 18px;
 }
 
-.crop-gallery-heading {
+.crop-library-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 20px;
+  gap: 16px;
+  margin-bottom: 25px;
 }
 
-.crop-gallery-heading h2 {
-  color: #214b32;
-  font-size: 23px;
-  margin: 0 0 7px;
+.crop-eyebrow {
+  color: #438365;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
 }
 
-.crop-gallery-heading p {
-  color: #77847b;
-  font-size: 14px;
+.crop-library-header h2 {
+  margin: 8px 0;
+  color: #203d30;
+  font-size: 25px;
+  font-weight: 750;
+}
+
+.crop-library-header p {
   margin: 0;
+  color: #7a8980;
+  font-size: 14px;
 }
 
 .crop-count {
-  background: #e8f3e9;
-  color: #27613a;
-  padding: 8px 13px;
+  padding: 9px 15px;
   border-radius: 20px;
-  font-size: 13px;
+  background: #edf6ef;
+  color: #347451;
+  font-size: 12px;
+  font-weight: 700;
   white-space: nowrap;
 }
 
 .crop-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 18px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
 }
 
 .crop-card {
-  background: #ffffff;
-  border: 1px solid #e5eee7;
-  border-radius: 15px;
+  min-width: 0;
   overflow: hidden;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  background: #ffffff;
+  border: 1px solid #e5ece6;
+  border-radius: 16px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .crop-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 8px 22px rgba(25, 65, 38, 0.12);
+  box-shadow: 0 10px 25px rgba(35, 75, 48, 0.12);
 }
 
-.crop-image-container {
+.crop-image-wrapper {
   position: relative;
-  height: 155px;
+  width: 100%;
+  height: 175px;
   overflow: hidden;
-  background: #e9efe9;
+  background: #edf3ed;
 }
 
-.crop-image-container img {
+.crop-image {
   width: 100%;
   height: 100%;
-  object-fit: cover;
   display: block;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.crop-card:hover .crop-image {
+  transform: scale(1.05);
 }
 
 .crop-season {
   position: absolute;
-  top: 10px;
-  left: 10px;
-  background: rgba(255, 255, 255, 0.94);
-  color: #285b38;
-  padding: 6px 10px;
+  top: 12px;
+  left: 12px;
+  padding: 6px 11px;
   border-radius: 20px;
+  background: rgba(255, 255, 255, 0.94);
+  color: #347451;
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 700;
 }
 
-.crop-info {
-  padding: 13px;
+.crop-card-content {
+  min-height: 105px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
 }
 
-.crop-info h3 {
-  color: #244b32;
-  font-size: 16px;
-  margin: 0 0 5px;
+.crop-card-info {
+  min-width: 0;
 }
 
-.crop-info p {
-  color: #819087;
-  font-size: 12px;
+.crop-card-info h3 {
+  margin: 0 0 7px;
+  color: #263b30;
+  font-size: 17px;
+  font-weight: 750;
+}
+
+.crop-card-info h3 span {
+  margin-right: 4px;
+}
+
+.crop-card-info p {
   margin: 0;
+  color: #829087;
+  font-size: 12px;
 }
 
-@media (max-width: 1000px) {
-  .crop-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
+.crop-scan-button {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 12px;
+  border: none;
+  border-radius: 9px;
+  background: #eaf5ed;
+  color: #347451;
+  font-size: 12px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
 }
 
-@media (max-width: 650px) {
+.crop-scan-button:hover {
+  background: #347451;
+  color: #ffffff;
+}
+
+.crop-scan-button span {
+  font-size: 16px;
+}
+
+/* Tablet */
+@media (max-width: 950px) {
   .crop-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .crop-library {
+    padding: 16px;
   }
 
-  .crop-image-container {
-    height: 125px;
+  .crop-library-header {
+    align-items: flex-start;
+    flex-direction: column;
   }
 
-  .crop-gallery-heading h2 {
-    font-size: 19px;
+  .crop-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .crop-image-wrapper {
+    height: 190px;
+  }
+
+  .crop-card-content {
+    padding: 14px;
+  }
+}
+
+@media (max-width: 380px) {
+  .crop-card-content {
+    align-items: flex-start;
+    flex-direction: column;
   }
 }

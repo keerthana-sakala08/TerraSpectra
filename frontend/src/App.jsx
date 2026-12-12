@@ -24,6 +24,7 @@ import {
 import Login from './Login'
 import FarmerProfile from './FarmerProfile'
 import PlantScanner from './PlantScanner'
+import CropGallery from './CropGallery'
 
 import {
   WeatherIrrigation,
@@ -220,60 +221,6 @@ const pageInfo = {
 }
 
 // ======================================================
-// CROP LIBRARY
-// ======================================================
-
-const cropList = [
-  {
-    name: 'Paddy',
-    emoji: '🌾',
-    note: 'Rice cultivation',
-    image:
-      'https://images.unsplash.com/photo-1536304993881-ff6e9eefa2a6?auto=format&fit=crop&w=700&q=80',
-  },
-
-  {
-    name: 'Cotton',
-    emoji: '🌱',
-    note: 'Cotton farming',
-    image:
-      'https://images.unsplash.com/photo-1605000797499-95a51c5269ae?auto=format&fit=crop&w=700&q=80',
-  },
-
-  {
-    name: 'Chilli',
-    emoji: '🌶️',
-    note: 'Chilli cultivation',
-    image:
-      'https://images.unsplash.com/photo-1563565375-f3fdfdbefa83?auto=format&fit=crop&w=700&q=80',
-  },
-
-  {
-    name: 'Maize',
-    emoji: '🌽',
-    note: 'Maize farming',
-    image:
-      'https://images.unsplash.com/photo-1551754655-cd27e38d2076?auto=format&fit=crop&w=700&q=80',
-  },
-
-  {
-    name: 'Tomato',
-    emoji: '🍅',
-    note: 'Vegetable crop',
-    image:
-      'https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=700&q=80',
-  },
-
-  {
-    name: 'Groundnut',
-    emoji: '🥜',
-    note: 'Oilseed crop',
-    image:
-      'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=700&q=80',
-  },
-]
-
-// ======================================================
 // MAIN APPLICATION
 // ======================================================
 
@@ -442,7 +389,10 @@ function App() {
   // CROP SELECTION
   // ====================================================
 
-  function handleCropSelect(cropName) {
+  function handleCropSelect(crop) {
+    const cropName =
+      typeof crop === 'string' ? crop : crop?.name || ''
+
     setSelectedCrop(cropName)
     setActivePage('scan')
     setMobileMenuOpen(false)
@@ -824,95 +774,9 @@ function Dashboard({
 
       </section>
 
-      {/* CROP LIBRARY */}
+      {/* REDESIGNED CROP LIBRARY */}
 
-      <section className="ts-panel ts-crop-panel">
-
-        <div className="ts-panel-heading">
-
-          <div>
-
-            <span className="ts-section-label">
-              CROP LIBRARY
-            </span>
-
-            <h3>Select Your Crop</h3>
-
-            <p>
-              Choose a crop to open its plant scanner.
-            </p>
-
-          </div>
-
-        </div>
-
-        <div className="ts-crop-grid">
-
-          {cropList.map((crop) => (
-
-            <button
-              type="button"
-              className="ts-crop-card"
-              key={crop.name}
-              onClick={() =>
-                onSelectCrop(crop.name)
-              }
-              style={{
-                padding: 0,
-                overflow: 'hidden',
-                textAlign: 'left',
-              }}
-            >
-
-              <img
-                src={crop.image}
-                alt={`${crop.name} crop`}
-                loading="lazy"
-                onError={(event) => {
-                  event.currentTarget.src =
-                    'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=700&q=80'
-                }}
-                style={{
-                  width: '100%',
-                  height: 125,
-                  objectFit: 'cover',
-                  display: 'block',
-                  borderRadius:
-                    '12px 12px 0 0',
-                }}
-              />
-
-              <div
-                style={{
-                  padding: '12px 14px',
-                }}
-              >
-
-                <span className="ts-crop-emoji">
-                  {crop.emoji}
-                </span>
-
-                <strong>
-                  {crop.name}
-                </strong>
-
-                <small>
-                  {crop.note}
-                </small>
-
-                <span className="ts-crop-action">
-                  Scan this crop →
-                </span>
-
-              </div>
-
-            </button>
-
-          ))}
-
-        </div>
-
-      </section>
+      <CropGallery onScanCrop={onSelectCrop} />
 
       {/* ANALYTICS HEADING */}
 
